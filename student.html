@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta content="viewport" width="device-width,initial-scale=1.0">
+        <title>student details(using filter and map)</title>
+    </head>
+    <body>
+        <!--<p>Id: Name: Password:</p>
+        <p id="demo"></p>-->
+    </body>
+    <script>
+        const students=[ 
+            { Id : "10336", Name : "Harika", Password : "*******"},
+            { Id : "10330", Name : "Vinay", Password : "*******"},
+            { Id : "10338", Name : "Rahul", Password : "*******"},
+            { Id : "10332", Name : "Sushma", Password : "*******"},
+            { Id : "10337", Name : "Akhil", Password : "*******"},
+        ]
+        console.log(students.map(getData));
+        function getData(item){
+            return [item.Id,item.Name,item.Password].join(" ");
+        }
+
+    </script>
+</html>

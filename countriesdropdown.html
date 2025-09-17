@@ -1,0 +1,73 @@
+<!Doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Country Dropdown with Starts-With Filter</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; }
+    label { display:block; margin-top:16px; margin-bottom:8px; font-weight:600; }
+    select, input, button { font-size: 16px; padding:8px; margin-bottom:12px; }
+    button { cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h2>Select a Country</h2>
+
+  <label for="countrySelect">Countries</label>
+  <select id="countrySelect">
+    <option value="">Loading countries...</option>
+  </select>
+
+  <form id="filterForm">
+    <label for="search">Filter by starting keyword</label>
+    <input id="search" placeholder="Type keyword..." />
+    <button type="submit">Submit Filter</button>
+  </form>
+
+  <script>
+    const select = document.getElementById('countrySelect');
+    const form = document.getElementById('filterForm');
+    const search = document.getElementById('search');
+    let countries = [];
+
+    
+    fetch('https://restcountries.com/v3.1/all?fields=name,cca2')
+      .then(r => r.json())
+      .then(data => {
+        countries = data.map(c => ({
+          name: c.name.common,
+          code: c.cca2
+        })).sort((a,b)=>a.name.localeCompare(b.name));
+        populateSelect(countries);
+      });
+
+    function populateSelect(list) {
+      select.innerHTML = '<option value="">-- Choose a country --</option>';
+      list.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.code;
+        opt.textContent = c.name;
+        select.appendChild(opt);
+      });
+    }
+
+ 
+    form.addEventListener('submit', e => {
+      e.preventDefault(); 
+      const q = search.value.trim().toLowerCase();
+      const filtered = q 
+        ? countries.filter(c => c.name.toLowerCase().startsWith(q)) 
+        : countries;
+      populateSelect(filtered);
+    });
+
+
+    select.addEventListener('change', () => {
+      if (!select.value) return;
+      const chosenName = select.options[select.selectedIndex].text;
+      alert(`You selected: ${chosenName} (${select.value})`);
+    });
+  </script>
+</body>
+</html>
